@@ -32,11 +32,11 @@ export interface CurrentlyMaking {
 export const CURRENTLY_MAKING: Record<(typeof BUILDING_IDS)[number], CurrentlyMaking> = {
   breader: {
     title: 'Breader',
-    status: '6,600 readers, live since September 2026',
+    status: '10,000 readers, live since September 2026',
     description: 'An immersive e-reader for books and manga. ',
     highlight: 'Free and open source',
     descriptionEnd: '.',
-    tags: [{ label: 'writeup', href: '/scratchpad/homelabbing-journey-begins' }],
+    tags: [{ label: 'writeup', href: '/scratchpad/breader-serves-10000-readers-on-a-0-hosting-bill' }],
   },
   jello: {
     title: 'Jello',

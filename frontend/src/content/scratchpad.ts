@@ -12,6 +12,8 @@ export interface WriteupEntry {
   audience: Audience;
   // A video shown above the body, served from public/.
   video?: { src: string; poster: string; caption: string };
+  // A picture shown inside the body, after the paragraph at afterParagraph (0 is the first).
+  image?: { src: string; alt: string; caption: string; width: number; height: number; afterParagraph: number };
 }
 
 export interface CollapsibleEntry {
@@ -34,6 +36,46 @@ export interface LinkEntry {
 }
 
 export const WRITEUPS: WriteupEntry[] = [
+  {
+    "id": "breader-goes-global",
+    "slug": "breader-serves-10000-readers-on-a-0-hosting-bill",
+    "title": "Breader serves over 10,000 readers worldwide on a $0 hosting bill!",
+    "dek": "It all started with me wanting a minimal web e-reader, and now it has taught me the most about software engineering and distributed systems",
+    "date": "27/11/2026",
+    "tags": [
+      "breader",
+      "engineering",
+      "distributed systems",
+      "homelab"
+    ],
+    "readTime": "3 min",
+    "image": {
+      "src": "/media/breader-infra.webp",
+      "alt": "Breader's infrastructure: readers reach Cloudflare's edge cache and the app on Cloudflare Pages, which picks the fastest of a ThinkPad in India, GCP in Oregon, or an Azure standby in Singapore woken by an AWS watcher. Every write goes to Supabase in Mumbai, and change_log feeds a read copy on the ThinkPad and on GCP. Azure calls Modal for voices.",
+      "caption": "How Breader runs right now. Dashed lines only happen when needed.",
+      "width": 3600,
+      "height": 2120,
+      "afterParagraph": 1
+    },
+    "body": [
+      "On 8th November Breader ([breader.site](https://breader.site)) had 6,600 readers and I was still planning servers near readers around the world. Now it's over 10,000 readers, the servers are live, and I'm still paying literally $0 for hosting lol.",
+      "So here's how the whole thing works right now:",
+      "The app is just static files on Cloudflare Pages. No load balancer at all! The app pings every server's /health itself, times the answers and goes with the fastest one. Home still wins unless it's more than 300 ms slower than the quickest, since it's the one with the voices and the panel model.",
+      "Home is still my ThinkPad, lid shut, behind a Cloudflare Tunnel. It runs the API, the job worker, the engine for voices and manga panels, and its own Postgres read copy.",
+      "Supabase in Mumbai is the only database that takes writes. Every write also lands in a change_log table, and every read copy pulls from it, about a second behind. And right after you write something, your reads go straight to Mumbai, so your own stuff never goes missing.",
+      "On 24th November a free GCP e2-micro in Oregon joined in, for readers in the Americas. It's IPv6 only, because a public IPv4 costs money lol. Readers reach it through a Cloudflare Tunnel, and when it has to talk to IPv4-only sites it sneaks out through Cloudflare WARP.",
+      "It only answers API calls, no manga pages and no voices. It also counts every single byte it sends, and once it hits 800 MB of the free 1 GB a month, it tells the app to stop using it. No surprise bill, ever.",
+      "Now the part I'm proudest of. A tiny AWS box checks on my ThinkPad every minute. If the laptop goes quiet for 10 minutes straight, it wakes up a sleeping Azure server in Singapore, and lets it go back to sleep once the laptop is back.",
+      "Azure gets its voices and panels from an engine on Modal, which runs one container max and shuts down after two quiet minutes. And the app doesn't even talk to Azure while home is up. So the whole backup costs nothing while nobody needs it!",
+      "Manga pages and covers are public and cached at Cloudflare's edge for 30 days, so most of the image traffic never even reaches a server.",
+      "And the handoff when the ThinkPad goes away? Honestly unnoticeable.",
+      "I also built an Infra tab on Breader's admin page that maps every server, copy and store live, from what each one reports every 30 seconds. Pretty satisfying to look at haha.",
+      "Everything is still on free plans. The domain is literally the only thing I pay for.",
+      "Next up is a pool of free storage buckets for manga pages, R2, Backblaze B2, Tigris and Fastly, so the chapters people are reading sit closer to them. It's already built, just not switched on yet.",
+      "Go read something on [breader.site](https://breader.site)! It's open source too, at [github.com/anubhav-qt/breader](https://github.com/anubhav-qt/breader)."
+    ],
+    "audience": "technical"
+  },
   {
     "id": "jellybean",
     "slug": "the-start-of-something-big",

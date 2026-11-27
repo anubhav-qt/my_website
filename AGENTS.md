@@ -40,6 +40,11 @@ Real content only. Project facts, ADR dates, and experience come from
 `npm run sync-docs`, sourced from local ADR/architecture markdown outside this repo, see
 `frontend/content/manifest.json`).
 
+Scratchpad writeups (`src/content/scratchpad.ts`) are arrays of plain paragraphs. A paragraph
+may hold `[text](https://...)` links, which open in a new tab (`src/lib/inlineLinks.ts`), and an
+entry may carry one `image` shown after paragraph `afterParagraph`. A project lists its writeups
+in `writeups`, newest first.
+
 ## Content archive
 
 Every build appends changed content to Supabase's `content_log` via `scripts/log-content.ts`:
@@ -91,8 +96,9 @@ UI text) should sound like the person talking, not like resume bullet points.
 
 ## Resume and manual publishing
 
-`frontend/public/resume.pdf` is the public resume button's asset. Anubhav's approved editable
-base lives outside this public repo at `E:/career/resumes/base/resume.json`, with
+`frontend/public/resume.pdf` is the public resume button's asset, rendered from the Applied AI
+Engineer variant (`~/anubhav/career/resumes/applied-ai-engineer/` on the Mac). Anubhav's approved
+editable base lives outside this public repo at `E:/career/resumes/base/resume.json`, with
 `E:/career/resumes/base/render_resume.py` and the personal `$anubhav-resume` skill. Update the
 public asset only when requested; application-specific variants belong in the resume workspace.
 

@@ -22,12 +22,14 @@ export function ProjectDetailBody({ p, isCaseStudy = false }: { p: ProjectItem; 
         </p>
       ))}
 
-      {p.writeup && (
-        <div className="mt-3">
-          <Link to={p.writeup.href} className="btn group">
-            {p.writeup.title}
-            <ChevronRight size={11} className="transition-transform group-hover:translate-x-0.5" />
-          </Link>
+      {p.writeups && p.writeups.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-3">
+          {p.writeups.map((w) => (
+            <Link key={w.href} to={w.href} className="btn group">
+              {w.title}
+              <ChevronRight size={11} className="transition-transform group-hover:translate-x-0.5" />
+            </Link>
+          ))}
         </div>
       )}
 

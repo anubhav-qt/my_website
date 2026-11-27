@@ -34,7 +34,8 @@ export interface ProjectItem {
   // The card on Home: one line, then one-line bullets (Home stays one line per row).
   homeCard?: { summary: string; bullets: string[] };
   caseStudyHref?: string;
-  writeup?: { title: string; href: string };
+  // Scratchpad writeups about this project, newest first. Each renders as its own button.
+  writeups?: { title: string; href: string }[];
   // A page of its own on this site, like the /notch-clipboard guide.
   guide?: { label: string; href: string };
   audit?: ProjectAudit;
@@ -62,12 +63,12 @@ export const RAW_PROJECTS: ProjectItem[] = [
       "It reads aloud with voices that run in your browser, and Immersive dims the page and lights up the words at your pace. You can tap a word to tell it how to say it, or bring your own Piper or Kokoro voice.",
       'It can make a whole audiobook on your device or on my ThinkPad, keep it as MP3 chapters, and carry on playing when the audiobook dialog is closed. There is also a guide to what the app does and a few tips when a library is empty.',
       'Your library opens with a key only you hold, or you can log in with email or Google. Anyone can put a book in the Shared Library for everyone to read.',
-      "Supabase holds the data, my ThinkPad keeps a live copy and serves it, and a free Render server takes over when the laptop's off, with manga from a small AWS server. No ads, no subscriptions.",
-      '6,600 people use it now. In local Docker load tests, one API copy handled 1,200 simulated readers at 583 requests a second, with 15 to 17 ms p95 latency and no failures. Those are test-stack numbers, not a claim about every reader on the live site.',
-      "I'm now working on a global setup: free Render servers with Supabase read copies in their regions, while the ThinkPad stays the main computer. Readers will pick a server by how quickly it answers, with one database still handling writes. The regional rollout is in progress.",
+      "The app sits on Cloudflare Pages and picks whichever server answers fastest. My ThinkPad in India is home, a free GCP server in Oregon answers readers in the Americas, and Supabase in Mumbai is the one database that takes writes. If the laptop goes quiet, a small AWS box wakes a sleeping Azure server in Singapore. Hosting bill: $0. No ads, no subscriptions.",
+      '10,000 people use it now. In local Docker load tests, one API copy handled 1,200 simulated readers at 583 requests a second, with 15 to 17 ms p95 latency and no failures. Those are test-stack numbers, not a claim about every reader on the live site.',
+      "The global setup is live now. Next is a pool of free storage buckets for manga pages, so the chapters people are reading sit closer to them. It's built, just not switched on yet.",
     ],
     metrics: [
-      { label: 'Readers', value: '6,600', detail: 'People using Breader, updated November 8, 2026' },
+      { label: 'Readers', value: '10,000', detail: 'People using Breader, updated November 27, 2026' },
       { label: 'Local Load Test', value: '583 requests/s', detail: '1,200 simulated readers, one API copy, local Docker test on November 7' },
       { label: 'Local p95 Latency', value: '15 to 17 ms', detail: 'Two after-optimization test runs, with no failures' },
     ],
@@ -76,15 +77,15 @@ export const RAW_PROJECTS: ProjectItem[] = [
     homeCard: {
       summary: 'An immersive e-reader for books and manga. Free and open source.',
       bullets: [
-        'Live since 26th September 2026, now with 6,600 readers.',
+        'Live since 26th September 2026, now with 10,000 readers.',
         'Books, manga and audiobooks, with voices that run on your device.',
       ],
     },
-    tech: ['React', 'TypeScript', 'Vite', 'Hono', 'PostgreSQL', 'Drizzle', 'Redis', 'ONNX Runtime Web', 'Cloudflare R2', 'Docker', 'cloudflared', 'age', 'AWS'],
-    writeup: {
-      title: 'Writeup: Homelabbing journey begins!',
-      href: '/scratchpad/homelabbing-journey-begins',
-    },
+    tech: ['React', 'TypeScript', 'Vite', 'Hono', 'PostgreSQL', 'Drizzle', 'Redis', 'ONNX Runtime Web', 'Cloudflare R2', 'Docker', 'cloudflared', 'age', 'Cloudflare Pages', 'GCP', 'AWS', 'Azure', 'Modal'],
+    writeups: [
+      { title: 'Writeup: Breader serves over 10,000 readers worldwide on a $0 hosting bill!', href: '/scratchpad/breader-serves-10000-readers-on-a-0-hosting-bill' },
+      { title: 'Writeup: Homelabbing journey begins!', href: '/scratchpad/homelabbing-journey-begins' },
+    ],
   },
   {
     id: 'jello',
@@ -103,10 +104,9 @@ export const RAW_PROJECTS: ProjectItem[] = [
       'Sketch is the newest part. I hear every sound in a short phrase, describe a song in words, and the agent splits it into parts before it becomes a real song in Compose. There are 15 starting sounds, more than one drum kit, and vocals have started on the engine side.',
       'Svelte and TypeScript in Tauri, Rust for the song and tools, and a C++ audio engine. The first song made fully in it is out: jellybean. Still building it toward the same goal: release my own music using instruments and a studio I wrote myself.',
     ],
-    writeup: {
-      title: 'Writeup: The start of something big?',
-      href: '/scratchpad/the-start-of-something-big',
-    },
+    writeups: [
+      { title: 'Writeup: The start of something big?', href: '/scratchpad/the-start-of-something-big' },
+    ],
     repoUrl: 'https://github.com/anubhav-qt/jello',
     homeCard: {
       summary: 'A music studio I play from my computer keyboard, from the first idea to a mixed WAV.',
@@ -170,10 +170,9 @@ export const RAW_PROJECTS: ProjectItem[] = [
       ],
     },
     tech: ['Next.js', 'NestJS', 'TypeScript', 'PostgreSQL', 'TypeORM', 'Drizzle', 'Razorpay', 'TanStack Query', 'Socket.IO', 'Docker', 'Caddy', 'cloudflared'],
-    writeup: {
-      title: "Writeup: I Built the Software for My Family's Business",
-      href: '/scratchpad/i-built-the-software-for-my-familys-business',
-    },
+    writeups: [
+      { title: "Writeup: I Built the Software for My Family's Business", href: '/scratchpad/i-built-the-software-for-my-familys-business' },
+    ],
   },
   {
     id: 'spoin',
@@ -195,10 +194,9 @@ export const RAW_PROJECTS: ProjectItem[] = [
       'The manually curated knowledge corpus is the biggest manual task, which needs to be done without any shortcuts to make sure the content in all the cards is as accurate as possible. But this also opens a lot more doors for future projects. Having a high-quality knowledge corpus to work with can be used to create content not just for Spoin, but for many ambitious projects I have in mind right now. Also, with this, I will be creating a semantic knowledge graph collecting all the related topics and linking them to each other for a special recommender system for Spoin.',
     ],
     caseStudyHref: '/work/spoin',
-    writeup: {
-      title: 'Writeup: I Lost to Gemini. Fuck You.',
-      href: '/scratchpad/i-lost-to-gemini-fuck-you',
-    },
+    writeups: [
+      { title: 'Writeup: I Lost to Gemini. Fuck You.', href: '/scratchpad/i-lost-to-gemini-fuck-you' },
+    ],
     metrics: [
       { label: 'Grounded Throughput', value: '24.85 cards/min', detail: '523 cards in 21m 03s in the September 7 Astronomy benchmark' },
       { label: 'Architecture', value: '110 ADRs', detail: 'Decision files in the local repo, checked November 8, 2026' },
