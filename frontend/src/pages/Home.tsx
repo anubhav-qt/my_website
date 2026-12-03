@@ -16,18 +16,11 @@ export default function Home() {
   return (
     <div>
       <div className="mb-2">
-        {/* Wraps rather than shrinks: below about 320px the name and the resume
-            button stop fitting on one line, and since the name doesn't break
-            from 380px up (whitespace-nowrap, it is a name) it would otherwise
-            run underneath the button. Letting the button drop to a line of its
-            own, still pinned right, keeps both readable at full size. Below
-            380px the name itself is wider than the screen, so there it wraps. */}
+        {/* The name and the resume button share a row. The title is long, so it
+            gets a full-width line of its own below them instead of pushing the
+            button onto a lonely line. On the smallest phones the name steps down a size so the button still fits. */}
         <div className="flex items-center justify-between flex-wrap gap-x-3 gap-y-1.5">
-          <div className="min-w-0">
-            <h1 className="font-title text-heading text-[1.9rem] sm:text-[2.2rem] leading-none xs:whitespace-nowrap pt-1">{PROFILE.name}</h1>
-            {/* The full title is long, so it wraps on narrow screens instead of running under the button. */}
-            <p className="font-dot text-heading text-[12px] sm:text-[13px] mt-1">{PROFILE.role}</p>
-          </div>
+          <h1 className="min-w-0 font-title text-heading text-[1.9rem] max-[350px]:text-[1.5rem] sm:text-[2.2rem] leading-none xs:whitespace-nowrap pt-1">{PROFILE.name}</h1>
           <a
             href={PROFILE.resume}
             target="_blank"
@@ -38,6 +31,7 @@ export default function Home() {
             Resume
           </a>
         </div>
+        <p className="font-dot text-heading text-[12px] sm:text-[13px] mt-1.5 text-balance">{PROFILE.role}</p>
         <div className="flex items-center justify-between gap-3 mt-0.5 w-full">
           <span className="inline-flex items-center gap-1.5 text-dim text-[11px] font-dot whitespace-nowrap">
             <MapPin size={13} />

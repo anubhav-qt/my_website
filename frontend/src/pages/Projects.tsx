@@ -24,15 +24,17 @@ function ProjectListItem({ p, isOpen, onToggleOpen }: { p: ProjectItem; isOpen: 
       }`}
       onClick={onToggleOpen}
     >
-      <div className="relative flex items-start justify-between gap-2 flex-wrap">
-        <div className="flex items-center gap-x-2 gap-y-1 flex-wrap">
+      {/* The buttons never wrap away from the name: on a phone the label wraps
+          under the name instead, so a chevron is never left alone on a line. */}
+      <div className="relative flex items-start justify-between gap-2">
+        <div className="min-w-0 flex items-center gap-x-2 gap-y-1 flex-wrap">
           <span className="font-title text-heading text-[1.35rem] leading-none">
             <span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-(--c) mr-2 align-middle -translate-y-[0.12em]" />
             {p.title.split(':')[0]}
           </span>
           <span className="font-dot text-dim text-[10px] uppercase tracking-wider">{p.category}</span>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2.5 shrink-0">
           {p.repoUrl && (
             <a
               href={p.repoUrl}

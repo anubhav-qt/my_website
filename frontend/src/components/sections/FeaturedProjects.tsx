@@ -27,21 +27,23 @@ export function FeaturedProjects() {
           // its after: box stretches over the card. Only the live site sits above it.
           return (
             <div key={p.id} style={tint(projectAccent(p.id))} className="tile relative hover:border-(--c)/50 px-4 py-3.5">
-              <span className="font-dot text-dim text-[10px] uppercase tracking-wider">{p.category}</span>
-              {/* When the row runs out of width the site wraps under the name, still on the right. */}
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-1">
-                <Link
-                  to={`/projects/${p.id}`}
-                  className="font-title text-heading text-[1.55rem] leading-none after:absolute after:inset-0 after:rounded-[18px]"
-                >
-                  <span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-(--c) mr-2 align-middle -translate-y-[0.12em]" />
-                  {p.title.split(':')[0]}
-                </Link>
+              {/* The live site sits on the label row, so a long name like
+                  PariBelle Ecosystem keeps the whole width on a phone. */}
+              <div className="flex items-center gap-3 min-h-[1.25rem]">
+                <span className="font-dot text-dim text-[10px] uppercase tracking-wider">{p.category}</span>
                 {site && <LiveSiteLink site={site} />}
               </div>
+              <Link
+                to={`/projects/${p.id}`}
+                className="block mt-1 font-title text-heading text-[1.55rem] leading-none after:absolute after:inset-0 after:rounded-[18px]"
+              >
+                <span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-(--c) mr-2 align-middle -translate-y-[0.12em]" />
+                {p.title.split(':')[0]}
+              </Link>
 
-              {/* The card's copy lives on the project (homeCard), so it gets archived with it. */}
-              <p className="text-xs text-body leading-relaxed mt-1.5 line-clamp-2">
+              {/* The card's copy lives on the project (homeCard), so it gets archived with it.
+                  It is short, so it shows in full rather than cut off mid-sentence. */}
+              <p className="text-xs text-body leading-relaxed mt-1.5">
                 {p.homeCard?.summary ?? p.skimDescription}
               </p>
 
