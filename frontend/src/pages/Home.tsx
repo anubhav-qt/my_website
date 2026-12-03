@@ -25,7 +25,8 @@ export default function Home() {
         <div className="flex items-center justify-between flex-wrap gap-x-3 gap-y-1.5">
           <div className="min-w-0">
             <h1 className="font-title text-heading text-[1.9rem] sm:text-[2.2rem] leading-none xs:whitespace-nowrap pt-1">{PROFILE.name}</h1>
-            <p className="font-dot text-heading text-[12px] sm:text-[13px] mt-1 whitespace-nowrap">{PROFILE.role}</p>
+            {/* The full title is long, so it wraps on narrow screens instead of running under the button. */}
+            <p className="font-dot text-heading text-[12px] sm:text-[13px] mt-1">{PROFILE.role}</p>
           </div>
           <a
             href={PROFILE.resume}

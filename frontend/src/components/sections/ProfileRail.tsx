@@ -32,6 +32,9 @@ import {
   SiCplusplus,
   SiNvidia,
   SiTauri,
+  SiOnnx,
+  SiSqlite,
+  SiApachekafka,
 } from '@icons-pack/react-simple-icons';
 import { STACK_GROUPS, EXPERIENCE, EDUCATION, type ExperienceEntry } from '@/content/site';
 import { PROJECTS } from '@/content/projects';
@@ -83,11 +86,17 @@ const TECH_ICON: Record<string, ComponentType<{ size?: number; className?: strin
   'Neon Serverless': SiNeon,
   CockroachDB: SiCockroachlabs,
   Redis: SiRedis,
+  SQLite: SiSqlite,
+  Kafka: SiApachekafka,
+  ONNX: SiOnnx,
   pgvector: Database,
   Pinecone: Database,
   'pgvector / Pinecone': Database,
   'Google Cloud': SiGooglecloud,
   AWS: Cloud,
+  // simple-icons has no Azure logo.
+  Azure: Cloud,
+  Cloudflare: SiCloudflare,
   Kubernetes: SiKubernetes,
   Docker: SiDocker,
   Vercel: SiVercel,
@@ -308,6 +317,24 @@ function EducationPanel() {
       </div>
 
       <p className="text-dim text-[12px] leading-relaxed mt-2">{EDUCATION.note}</p>
+
+      <div className="mt-2.5 pt-2.5 border-t border-dashed border-border space-y-1.5">
+        {EDUCATION.certifications.map((c) => (
+          <div key={c.name} className="flex items-baseline gap-x-2 gap-y-0.5 flex-wrap">
+            <a
+              href={c.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-heading text-xs font-semibold underline-offset-4 hover:underline break-words min-w-0"
+            >
+              {c.name}
+            </a>
+            <span className="font-dot text-dim text-[11px]">
+              {c.issuer}, {c.date}
+            </span>
+          </div>
+        ))}
+      </div>
 
       <CommentThread targetType="project" targetId={targetId} accent="moss" />
     </div>
