@@ -44,6 +44,8 @@ const git = (...args) => run('git', args, { capture: true });
 const npm = (args, options = {}) => run(process.execPath, [NPM, ...args], { cwd: FRONTEND, ...options });
 const vercel = (args, options = {}) => npm(['exec', '--yes', '--package=vercel@65.12.1', '--', 'vercel', ...args], { cwd: ROOT, ...options });
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex');
+// The public resume. The old /resume.pdf address redirects here.
+const RESUME = 'SWE_Resume.pdf';
 let sha;
 
 function check() {
@@ -56,7 +58,7 @@ function check() {
   git('merge-base', '--is-ancestor', 'origin/dev', 'HEAD');
   sha = git('rev-parse', 'HEAD');
   if (Number(process.versions.node.split('.')[0]) < 24) throw new Error('Use Node 24 or later.');
-  if (!existsSync(path.join(FRONTEND, 'public/resume.pdf'))) throw new Error('public/resume.pdf is missing.');
+  if (!existsSync(path.join(FRONTEND, 'public', RESUME))) throw new Error(`public/${RESUME} is missing.`);
   if (selected.includes('build') || selected.includes('deploy')) {
     if (!existsSync(path.join(ROOT, '.vercel/project.json'))) throw new Error('Run npm run ship:link once to link the existing Vercel project.');
     vercel(['whoami'], { capture: true });
@@ -98,12 +100,13 @@ function build() {
   writeFileSync(path.join(output, 'config.json'), JSON.stringify({
     version: 3,
     routes: [
+      { src: '^/resume\\.pdf$', status: 307, headers: { Location: `/${RESUME}` } },
       { src: '^/(projects|scratchpad|contact|notch-clipboard)/?$', dest: '/$1/index.html' },
       { handle: 'filesystem' },
       { src: '/(.*)', dest: '/index.html' },
     ],
   }, null, 2) + '\n');
-  const pdf = readFileSync(path.join(FRONTEND, 'public/resume.pdf'));
+  const pdf = readFileSync(path.join(FRONTEND, 'public', RESUME));
   const html = readFileSync(path.join(FRONTEND, 'dist/index.html'), 'utf8');
   const bundle = html.match(/src="([^"]*\/assets\/[^"?]+\.js)"/)?.[1];
   if (!bundle) throw new Error('Could not find the built application bundle.');
@@ -112,7 +115,7 @@ function build() {
 function push() { run('git', ['push', 'origin', 'dev']); }
 function deploy() {
   const release = JSON.parse(readFileSync(path.join(ROOT, '.vercel/manual-release.json'), 'utf8'));
-  if (release.sha !== sha || release.resumeSha256 !== hash(readFileSync(path.join(FRONTEND, 'public/resume.pdf')))) {
+  if (release.sha !== sha || release.resumeSha256 !== hash(readFileSync(path.join(FRONTEND, 'public', RESUME)))) {
     throw new Error('The prebuilt output does not match this commit and resume. Run build again.');
   }
   vercel(['deploy', '--prebuilt', '--prod', '--yes', '--scope=paribelle']);
@@ -123,15 +126,17 @@ async function live() {
   const url = 'https://www.anubhav-qt.dev';
   for (let attempt = 0; attempt < 30; attempt++) {
     try {
-      const [page, pdf, scratchpad] = await Promise.all([
+      const [page, pdf, scratchpad, oldPdf] = await Promise.all([
         fetch(`${url}/?release=${sha}`, { signal: AbortSignal.timeout(20000) }),
-        fetch(`${url}/resume.pdf?release=${sha}`, { signal: AbortSignal.timeout(20000) }),
+        fetch(`${url}/${RESUME}?release=${sha}`, { signal: AbortSignal.timeout(20000) }),
         fetch(`${url}/scratchpad?release=${sha}`, { signal: AbortSignal.timeout(20000) }),
+        fetch(`${url}/resume.pdf?release=${sha}`, { redirect: 'manual', signal: AbortSignal.timeout(20000) }),
       ]);
       const [html, bytes, scratch] = await Promise.all([page.text(), pdf.arrayBuffer(), scratchpad.text()]);
       const localScratch = readFileSync(path.join(FRONTEND, 'dist/scratchpad/index.html'), 'utf8');
       const latestEntries = ['breader is pretty big now', 'dodo'].filter((title) => localScratch.includes(title));
-      if (page.ok && pdf.ok && scratchpad.ok && html.includes(release.bundle) && hash(Buffer.from(bytes)) === release.resumeSha256 && latestEntries.every((title) => scratch.includes(title))) {
+      const redirected = oldPdf.status >= 300 && oldPdf.status < 400 && (oldPdf.headers.get('location') ?? '').endsWith(`/${RESUME}`);
+      if (page.ok && pdf.ok && scratchpad.ok && redirected && html.includes(release.bundle) && hash(Buffer.from(bytes)) === release.resumeSha256 && latestEntries.every((title) => scratch.includes(title))) {
         console.log(`Live at ${url}, commit ${sha.slice(0, 7)}; resume bytes and built app verified.`);
         return;
       }

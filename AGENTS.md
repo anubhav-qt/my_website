@@ -96,8 +96,8 @@ UI text) should sound like the person talking, not like resume bullet points.
 
 ## Resume and manual publishing
 
-`frontend/public/resume.pdf` is the public resume button's asset, rendered from the Applied AI
-Engineer variant (`~/anubhav/career/resumes/applied-ai-engineer/` on the Mac). Anubhav's approved
+`frontend/public/SWE_Resume.pdf` is the public resume button's asset, the final 2026 resume
+from `E:/career/resumes/final-2026/`. The old `/resume.pdf` address redirects to it (`ship.mjs`). Anubhav's approved
 editable base lives outside this public repo at `E:/career/resumes/base/resume.json`, with
 `E:/career/resumes/base/render_resume.py` and the personal `$anubhav-resume` skill. Update the
 public asset only when requested; application-specific variants belong in the resume workspace.

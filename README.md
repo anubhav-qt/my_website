@@ -41,6 +41,6 @@ dependencies. Keep the existing `ADMIN_SECRET` in `frontend/.secrets.local` for 
 Vercel cannot pull sensitive values. Vercel login, pulled settings and release records stay
 in ignored local files. The existing Git integration can still make previews from `dev`.
 
-The public resume lives at `frontend/public/resume.pdf`. Its editable base is kept separately
+The public resume lives at `frontend/public/SWE_Resume.pdf` (`/resume.pdf` redirects to it). Its editable base is kept separately
 at `E:/career/resumes/base/resume.json` with `render_resume.py`; the personal `$anubhav-resume` skill
 finds it across chats. Tailored application copies do not automatically replace the public PDF.
