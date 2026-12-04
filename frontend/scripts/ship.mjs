@@ -135,7 +135,8 @@ async function live() {
       const [html, bytes, scratch] = await Promise.all([page.text(), pdf.arrayBuffer(), scratchpad.text()]);
       const localScratch = readFileSync(path.join(FRONTEND, 'dist/scratchpad/index.html'), 'utf8');
       const latestEntries = ['breader is pretty big now', 'dodo'].filter((title) => localScratch.includes(title));
-      const redirected = oldPdf.status >= 300 && oldPdf.status < 400 && (oldPdf.headers.get('location') ?? '').endsWith(`/${RESUME}`);
+      // Vercel keeps the query string on redirects, so compare only the path.
+      const redirected = oldPdf.status >= 300 && oldPdf.status < 400 && new URL(oldPdf.headers.get('location') ?? '', url).pathname === `/${RESUME}`;
       if (page.ok && pdf.ok && scratchpad.ok && redirected && html.includes(release.bundle) && hash(Buffer.from(bytes)) === release.resumeSha256 && latestEntries.every((title) => scratch.includes(title))) {
         console.log(`Live at ${url}, commit ${sha.slice(0, 7)}; resume bytes and built app verified.`);
         return;
