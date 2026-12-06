@@ -35,6 +35,13 @@ import {
   SiOnnx,
   SiSqlite,
   SiApachekafka,
+  SiTokio,
+  SiVllm,
+  SiTerraform,
+  SiGithubactions,
+  SiOpentelemetry,
+  SiPrometheus,
+  SiGrafana,
 } from '@icons-pack/react-simple-icons';
 import { STACK_GROUPS, EXPERIENCE, EDUCATION, type ExperienceEntry } from '@/content/site';
 import { PROJECTS } from '@/content/projects';
@@ -88,6 +95,17 @@ const TECH_ICON: Record<string, ComponentType<{ size?: number; className?: strin
   Redis: SiRedis,
   SQLite: SiSqlite,
   Kafka: SiApachekafka,
+  Tokio: SiTokio,
+  // simple-icons has no Axum or gRPC logo.
+  Axum: SiRust,
+  gRPC: Waypoints,
+  RAG: Database,
+  vLLM: SiVllm,
+  Terraform: SiTerraform,
+  'GitHub Actions (CI/CD)': SiGithubactions,
+  OpenTelemetry: SiOpentelemetry,
+  Prometheus: SiPrometheus,
+  Grafana: SiGrafana,
   ONNX: SiOnnx,
   pgvector: Database,
   Pinecone: Database,
